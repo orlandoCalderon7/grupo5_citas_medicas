@@ -42,7 +42,6 @@ API RESTful desarrollada en **C# y .NET** para gestionar pacientes, médicos y c
 | `List<T>` | Almacenamiento en memoria |
 | Data Annotations | Validación de DTOs |
 | Middleware personalizado | Manejo global de excepciones |
-| OpenAPI + Scalar | Documentación interactiva |
 | Postman | Pruebas funcionales y de integración |
 
 ---
@@ -235,17 +234,6 @@ Un **middleware global** captura todas las excepciones y devuelve un JSON unifor
 
 ---
 
-## Documentación con Scalar
-
-Con la API en ejecución, abre:
-
-```
-http://localhost:5000/scalar
-```
-
-Scalar permite explorar los endpoints y probarlos directamente desde el navegador.
-
----
 
 ## Pruebas con Postman
 
