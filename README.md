@@ -27,10 +27,9 @@ API RESTful desarrollada en **C# y .NET** para gestionar pacientes, médicos y c
 5. [Endpoints](#endpoints)
 6. [Reglas de negocio](#reglas-de-negocio)
 7. [Validaciones y manejo de errores](#validaciones-y-manejo-de-errores)
-8. [Documentación con Scalar](#documentación-con-scalar)
-9. [Pruebas con Postman](#pruebas-con-postman)
-10. [Datos de ejemplo](#datos-de-ejemplo)
-11. [Equipo](#equipo)
+8. [Pruebas con Postman](#pruebas-con-postman)
+9. [Datos de ejemplo](#datos-de-ejemplo)
+10. [Equipo](#equipo)
 
 ---
 
