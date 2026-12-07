@@ -45,8 +45,6 @@ dotnet run --project src/ClinicaElBuenPastor.Api --launch-profile http --urls "h
 Si ya tienes el repositorio, abre su carpeta en vez de clonarlo nuevamente. Mantén la consola abierta.
 
 - API: `http://localhost:5000/api/citas`
-- Scalar (Development): `http://localhost:5000/scalar/v1`
-- OpenAPI (Development): `http://localhost:5000/openapi/v1.json`
 
 El perfil `http` establece `ASPNETCORE_ENVIRONMENT=Development`. El puerto de ejecución se establece explícitamente en 5000. Para detener la aplicación, pulsa `Ctrl+C`.
 
@@ -169,12 +167,16 @@ La fecha se envía como ISO 8601 en hora local de Perú **sin sufijo Z ni desfas
 
 Ciclo de vida:
 
-```text
-Pendiente ── confirmar ──► Confirmada ── atender ──► Atendida
-    ▲                         │
-    └──── reprogramar ────────┘
-    │                         │
-    └────── cancelar ─────────┴─────────────────► Cancelada
+```mermaid
+stateDiagram-v2
+    [*] --> Pendiente: POST /api/citas
+    Pendiente --> Confirmada: confirmar
+    Confirmada --> Pendiente: reprogramar
+    Confirmada --> Atendida: atender
+    Pendiente --> Cancelada: cancelar (2 h antes)
+    Confirmada --> Cancelada: cancelar (2 h antes)
+    Atendida --> [*]
+    Cancelada --> [*]
 ```
 
 Las citas pendientes también pueden reprogramarse. En el alcance académico original, atender requiere confirmación previa; no se añadió una regla que obligue a esperar hasta la hora programada.
@@ -282,4 +284,4 @@ Los valores anteriores son resultados esperados. La evidencia real se obtiene al
 
 La API aplica una arquitectura por capas, usa inyección de dependencias y separa la validación de entrada de las reglas de negocio. El manejo de estados conserva el historial de citas y los controles de disponibilidad reducen conflictos. La documentación de respuestas HTTP y la colección automatizada permiten comprobar el comportamiento del sistema sin depender de una base de datos.
 
-Ver [observaciones y cambios](docs/OBSERVACIONES_Y_CAMBIOS.md) y [guía de presentación](docs/GUIA_PRESENTACION.md).
+
