@@ -14,6 +14,8 @@ API REST en C# y ASP.NET Core (.NET 10) para gestionar pacientes, médicos y cit
 | | Pomacarhua Alberco Hilda Lisbet |
 | | Querevalu Puescas Elmer David |
 | Repositorio | [grupo5_citas_medicas](https://github.com/orlandoCalderon7/grupo5_citas_medicas) |
+| Link del Video Youtube | https://www.youtube.com/watch?v=0qFmvHeNhsU |
+| Link del ONE Drive capturas de pantalla |https://drive.google.com/drive/folders/1dzBQeR2pzeoeP1ct87rt9JAmAWLrV7Su?usp=sharing |
 
 ## Indice
 
